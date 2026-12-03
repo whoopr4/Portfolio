@@ -1,5 +1,5 @@
 {
-  "heroLoop": "assets/loops/cops-40th-intro.mp4",
+  "heroLoop": "assets/loops/highlight-reel-2026-hero.mp4",
   "linkedin": "https://www.linkedin.com/in/jesse-richards-a8b2276b",
   "skills": [
     "Premiere Pro",
@@ -26,14 +26,6 @@
     "ChatGPT / Claude"
   ],
   "work": [
-    {
-      "title": "Highlight Reel 2026",
-      "tag": "Reel",
-      "description": "A fast-cut reel of my product videos, trade show work, social content and motion graphics.",
-      "loop": "assets/loops/highlight-reel-2026.mp4",
-      "poster": "assets/loops/highlight-reel-2026.jpg",
-      "full": "assets/videos/highlight-reel-2026.mp4"
-    },
     {
       "title": "COPS 40th Anniversary",
       "tag": "Motion",
@@ -243,6 +235,11 @@
       "full": "assets/videos/super-ship-shooters-gameplay.mp4"
     }
   ],
-  "heroPoster": "assets/loops/cops-40th-intro.jpg",
-  "email": "jmrichardsanimation@gmail.com"
+  "heroPoster": "assets/loops/highlight-reel-2026-hero.jpg",
+  "email": "jmrichardsanimation@gmail.com",
+  "heroReel": {
+    "title": "Highlight Reel 2026",
+    "description": "A fast-cut reel of my product videos, trade show work, social content and motion graphics.",
+    "full": "assets/videos/highlight-reel-2026.mp4"
+  }
 }

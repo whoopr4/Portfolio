@@ -119,6 +119,7 @@ fetch('content.json', { cache: 'no-cache' })
     $('aiTools').innerHTML = (data.aiTools || []).map((s) => `<span>${esc(s)}</span>`).join('');
     if (data.heroPoster) $('heroVideo').poster = data.heroPoster;
     if (data.heroLoop) $('heroVideo').src = data.heroLoop;
+    if (data.heroReel) { $('watchReel').hidden = false; $('watchReel').onclick = () => openViewer(data.heroReel); }
     if (data.linkedin) $('linkedinLink').href = data.linkedin; else $('linkedinLink').hidden = true;
     renderFilters();
     renderWork();
