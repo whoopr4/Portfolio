@@ -27,6 +27,14 @@
   ],
   "work": [
     {
+      "title": "Highlight Reel 2026",
+      "tag": "Reel",
+      "description": "A fast-cut reel of my product videos, trade show work, social content and motion graphics.",
+      "loop": "assets/loops/highlight-reel-2026.mp4",
+      "poster": "assets/loops/highlight-reel-2026.jpg",
+      "full": "assets/videos/highlight-reel-2026.mp4"
+    },
+    {
       "title": "COPS 40th Anniversary",
       "tag": "Motion",
       "description": "Anniversary video for Concerns of Police Survivors (C.O.P.S.), opening with an animated title sequence I designed.",
