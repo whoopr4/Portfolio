@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Uplink</title>
+<meta name="description" content="AI Uplink: games, tools and experiments built with AI.">
+<meta name="theme-color" content="#05070c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="uplink.css">
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<canvas id="beams" aria-hidden="true"></canvas>
+
+<header class="top">
+  <span class="mark mono"><span class="pulse" aria-hidden="true"></span>AI UPLINK</span>
+  <nav aria-label="Sections">
+    <a href="#games">Games</a>
+    <a href="#tools">Tools</a>
+    <a href="#index">Index</a>
+  </nav>
+</header>
+
+<main>
+  <section class="intro" id="top">
+    <p class="mono kicker">// CONNECTION ESTABLISHED</p>
+    <h1 class="title" aria-label="AI Uplink"><span data-scramble="AI">AI</span> <span data-scramble="UPLINK">UPLINK</span></h1>
+    <p class="sub">Games, tools and experiments built with AI.</p>
+    <a class="scroll-cue mono" href="#games">SCROLL TO DECODE <span aria-hidden="true">↓</span></a>
+  </section>
+
+  <div id="projects"></div>
+
+  <section class="index" id="index">
+    <p class="mono kicker">// INDEX</p>
+    <h2>Everything on the uplink</h2>
+    <ol class="index-list" id="indexList"></ol>
+    <p class="foot mono">MORE TRANSMISSIONS INCOMING</p>
+  </section>
+</main>
+
+<dialog id="player" aria-label="Video">
+  <button class="close mono" id="closePlayer" aria-label="Close">CLOSE ✕</button>
+  <div class="player-media" id="playerMedia"></div>
+</dialog>
+
+<script src="uplink.js"></script>
+</body>
+</html>

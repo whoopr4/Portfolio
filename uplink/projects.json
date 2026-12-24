@@ -1,0 +1,79 @@
+{
+  "projects": [
+    {
+      "id": "super-ship-shooters",
+      "kind": "Game",
+      "title": "Super Ship Shooters",
+      "status": "Playable",
+      "line": "A couch co-op space shooter: link ships into formations, grab enemies and rocks with a claw, and take down bosses together.",
+      "stat": "Up to 8 players",
+      "built": ["Three.js", "JavaScript", "Browser"],
+      "ai": "I designed and directed it; Claude wrote the code in Three.js. The trailer's music and overlays were made with AI too.",
+      "media": { "type": "video", "src": "../assets/loops/super-ship-shooters.mp4", "poster": "../assets/loops/super-ship-shooters.jpg" },
+      "links": [
+        { "label": "Play in browser", "href": "https://whoopr4.github.io/VS-Code/Super%20Ship%20Shooters/", "primary": true },
+        { "label": "Watch trailer", "video": "../assets/videos/super-ship-shooters-gameplay.mp4" }
+      ]
+    },
+    {
+      "id": "tailwhip-tag",
+      "kind": "Game",
+      "title": "Tailwhip Tag",
+      "status": "In progress",
+      "line": "A cel-shaded 3D scooter game of tag: ride, jump and grind around a skatepark. A co-op project with my brother.",
+      "stat": "Up to 4 players in the demo",
+      "built": ["Unreal Engine 5", "C++", "Blueprints"],
+      "ai": "Built with each of us directing our own Claude agent. My part: the mood board, the cel-shading style tests and the itch.io page.",
+      "media": { "type": "placeholder", "label": "Gameplay footage incoming" },
+      "links": [
+        { "label": "Demo coming to itch.io", "disabled": true }
+      ]
+    },
+    {
+      "id": "clipping-path",
+      "kind": "Photoshop tool",
+      "title": "Claude Clipping Path",
+      "status": "In use",
+      "line": "Traces a clipping path around a product on a white background, holes included, as a normal editable Photoshop path.",
+      "stat": "Path sits 2–3 px inside the edge, so no white halo",
+      "built": ["JavaScript", "Photoshop UXP", "Windows + Mac"],
+      "ai": "Developed with Claude, based on my own hand-masking method. The edge tracing and curve fitting are custom code that runs inside Photoshop.",
+      "version": "v1.7.6",
+      "media": {
+        "type": "video", "src": "media/clipping-path-demo.mp4", "poster": "media/clipping-path-2-result.jpg",
+        "gallery": [
+          { "src": "media/clipping-path-1-before.jpg", "label": "Before" },
+          { "src": "media/clipping-path-2-result.jpg", "label": "Traced path" },
+          { "src": "media/clipping-path-3-closeup.jpg", "label": "Close-up" }
+        ]
+      },
+      "links": []
+    },
+    {
+      "id": "dust-cleanup",
+      "kind": "Photoshop plugin",
+      "title": "Claude Dust Cleanup",
+      "status": "In use",
+      "line": "Finds dust specks and hairs on dark product photos, circles each one by type, and heals them with matched texture.",
+      "stat": "Repairs land on a separate “Dust Fix” layer",
+      "built": ["JavaScript", "Photoshop UXP panel", ".ccx plugin"],
+      "ai": "Developed with Claude. It started as a script and grew into a panel with a sensitivity slider, type toggles and Find / Heal buttons.",
+      "version": "v2.0.1",
+      "media": { "type": "placeholder", "label": "Panel screenshot incoming" },
+      "links": []
+    },
+    {
+      "id": "sync-assistant",
+      "kind": "Premiere Pro panel",
+      "title": "Sync Assistant",
+      "status": "In use",
+      "line": "Syncs multi-camera footage with separate mic audio and builds the timeline in one click, plus Word Finder: search any spoken word and drop it in, in sync.",
+      "stat": "Transcribes on the computer's own GPU, nothing uploaded",
+      "built": ["JavaScript + HTML (UXP)", "Python", "NumPy · SciPy · FFmpeg", "faster-whisper"],
+      "ai": "Developed with Claude, based on my own editing workflow. It grew out of Auto Sync, a standalone script that writes timelines for Premiere and Resolve.",
+      "version": "v2.3.1",
+      "media": { "type": "placeholder", "label": "Panel screenshot incoming" },
+      "links": []
+    }
+  ]
+}
