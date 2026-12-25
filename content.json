@@ -69,13 +69,13 @@
       "full": "https://drive.google.com/file/d/1BLmw4z2-5JE3SDiwJN1sn5vNuR_ct5zD/view"
     },
     {
-      "title": "Trade Show Booth Walk-Through",
-      "tag": "Trade show",
-      "description": "Vertical walk-through guiding attendees across the show floor to the booth, with an animated floor map.",
-      "loop": "assets/loops/walk-through-final.mp4",
-      "poster": "assets/loops/walk-through-final.jpg",
-      "full": "https://drive.google.com/file/d/1y0tIdKoBuKQvCB_edDAps_TPh1pPCgNX/view",
-      "shape": "tall"
+      "title": "Beyond the Bait Teaser",
+      "tag": "Social",
+      "description": "Vertical social teaser.",
+      "loop": "assets/loops/beyond-the-bait-social-teaser.mp4",
+      "poster": "assets/loops/beyond-the-bait-social-teaser.jpg",
+      "shape": "tall",
+      "full": "https://drive.google.com/file/d/1ffApw3rdVOy24Eg0qeopXJFUduevBSSp/view"
     },
     {
       "title": "TLR-1 HP-X ASMR",
@@ -95,13 +95,13 @@
       "full": "https://drive.google.com/file/d/1UYYwd_A3GjlEQizm00Hd1a2m3-kHzp3B/view"
     },
     {
-      "title": "Beyond the Bait Teaser",
-      "tag": "Social",
-      "description": "Vertical social teaser.",
-      "loop": "assets/loops/beyond-the-bait-social-teaser.mp4",
-      "poster": "assets/loops/beyond-the-bait-social-teaser.jpg",
-      "shape": "tall",
-      "full": "https://drive.google.com/file/d/1ffApw3rdVOy24Eg0qeopXJFUduevBSSp/view"
+      "title": "Trade Show Booth Walk-Through",
+      "tag": "Trade show",
+      "description": "Vertical walk-through guiding attendees across the show floor to the booth, with an animated floor map.",
+      "loop": "assets/loops/walk-through-final.mp4",
+      "poster": "assets/loops/walk-through-final.jpg",
+      "full": "https://drive.google.com/file/d/1y0tIdKoBuKQvCB_edDAps_TPh1pPCgNX/view",
+      "shape": "tall"
     },
     {
       "title": "BCRF Wedge XT",
