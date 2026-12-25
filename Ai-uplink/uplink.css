@@ -42,7 +42,7 @@ main,.top{position:relative;z-index:2}
 /* Project "projection" sections */
 .proj{min-height:100svh;display:flex;align-items:center;padding:8vh clamp(16px,5vw,48px)}
 .stage{--p:0;width:100%;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.screen{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#0a1222;
+.screen{position:relative;aspect-ratio:16/9;border-radius:3px;overflow:hidden;background:#0a1222;
   opacity:var(--p);
   transform:perspective(1200px) rotateX(calc((1 - var(--p)) * 18deg)) scale(calc(.82 + var(--p) * .18));
   transform-origin:50% 100%;
@@ -62,7 +62,7 @@ main,.top{position:relative;z-index:2}
 .ph .glyphs{font-family:'JetBrains Mono',monospace;font-size:clamp(14px,2vw,20px);color:rgba(143,180,255,.55);letter-spacing:.3em}
 .ph .msg{font-size:12px;color:var(--dim)}
 
-.info{padding:clamp(18px,2.4vw,28px);border-radius:10px;background:rgba(5,7,12,.78);box-shadow:0 0 40px 20px rgba(5,7,12,.6);opacity:clamp(0,calc(var(--p) * 1.6 - .5),1);transform:translateY(calc((1 - var(--p)) * 24px))}
+.info{padding:clamp(18px,2.4vw,28px);border-radius:5px;background:rgba(5,7,12,.78);box-shadow:0 0 40px 20px rgba(5,7,12,.6);opacity:clamp(0,calc(var(--p) * 1.6 - .5),1);transform:translateY(calc((1 - var(--p)) * 24px))}
 .meta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
 .kind{font-size:11px;color:var(--faint)}
 .status{font-size:11px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--blue-hi)}

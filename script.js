@@ -142,7 +142,7 @@ fetch('content.json', { cache: 'no-cache' })
     const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.5);
     w = r.width; h = r.height; cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
     cols = Math.ceil(w / CELL); rows = Math.ceil(h / CELL);
-    cells = Array.from({ length: cols * rows }, () => ({ ch: pick(), a: 0.05 + Math.random() * 0.1, b: Math.random() < 0.04 }));
+    cells = Array.from({ length: cols * rows }, () => ({ ch: pick(), a: 0.09 + Math.random() * 0.14, b: Math.random() < 0.06 }));
     draw();
   }
   function draw() {
@@ -158,7 +158,7 @@ fetch('content.json', { cache: 'no-cache' })
     if (t - last < 140) return; last = t;
     for (let k = 0; k < cells.length / 40; k++) {
       const c = cells[(Math.random() * cells.length) | 0];
-      c.ch = pick(); c.b = Math.random() < 0.05; c.a = 0.05 + Math.random() * 0.1;
+      c.ch = pick(); c.b = Math.random() < 0.06; c.a = 0.09 + Math.random() * 0.14;
     }
     draw();
   }
