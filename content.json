@@ -35,12 +35,30 @@
       "full": "https://drive.google.com/file/d/1_CqPUotfkXoNWV-deAk3UbHVMoDtdgzu/view"
     },
     {
+      "title": "Wedge SL Launch",
+      "tag": "Social",
+      "description": "Vertical launch teaser for the Wedge SL.",
+      "loop": "assets/loops/wedge-sl-launch-silhouette-v2.mp4",
+      "poster": "assets/loops/wedge-sl-launch-silhouette-v2.jpg",
+      "shape": "tall",
+      "full": "https://drive.google.com/file/d/1ehlRtzBfp3vHDydwfVSLbN2PDz_4SCkH/view"
+    },
+    {
       "title": "TLR-3X Product Video",
       "tag": "Product video",
       "description": "Product feature video for the TLR-3X weapon light.",
       "loop": "assets/loops/tlr-3x-final.mp4",
       "poster": "assets/loops/tlr-3x-final.jpg",
       "full": "https://drive.google.com/file/d/1ZUoCPtSMIxk5-fREn4bdK5LSHaGAOA7x/view"
+    },
+    {
+      "title": "Ducks Unlimited ProTac 2.0 Headlamp",
+      "tag": "Social",
+      "description": "Vertical product video for the Ducks Unlimited licensed ProTac 2.0 headlamp.",
+      "loop": "assets/loops/ducks-unlimited-protac-2-0-headlamp-final-sound.mp4",
+      "poster": "assets/loops/ducks-unlimited-protac-2-0-headlamp-final-sound.jpg",
+      "shape": "tall",
+      "full": "https://drive.google.com/file/d/154-NSI680LudiTtEw1t4w4B-H0rLUFDE/view"
     },
     {
       "title": "LiteBox Product Video",
@@ -58,15 +76,6 @@
       "poster": "assets/loops/walk-through-final.jpg",
       "full": "https://drive.google.com/file/d/1y0tIdKoBuKQvCB_edDAps_TPh1pPCgNX/view",
       "shape": "tall"
-    },
-    {
-      "title": "Wedge SL Launch",
-      "tag": "Social",
-      "description": "Vertical launch teaser for the Wedge SL.",
-      "loop": "assets/loops/wedge-sl-launch-silhouette-v2.mp4",
-      "poster": "assets/loops/wedge-sl-launch-silhouette-v2.jpg",
-      "shape": "tall",
-      "full": "https://drive.google.com/file/d/1ehlRtzBfp3vHDydwfVSLbN2PDz_4SCkH/view"
     },
     {
       "title": "TLR-1 HP-X ASMR",
@@ -93,15 +102,6 @@
       "poster": "assets/loops/beyond-the-bait-social-teaser.jpg",
       "shape": "tall",
       "full": "https://drive.google.com/file/d/1ffApw3rdVOy24Eg0qeopXJFUduevBSSp/view"
-    },
-    {
-      "title": "Ducks Unlimited ProTac 2.0 Headlamp",
-      "tag": "Social",
-      "description": "Vertical product video for the Ducks Unlimited licensed ProTac 2.0 headlamp.",
-      "loop": "assets/loops/ducks-unlimited-protac-2-0-headlamp-final-sound.mp4",
-      "poster": "assets/loops/ducks-unlimited-protac-2-0-headlamp-final-sound.jpg",
-      "shape": "tall",
-      "full": "https://drive.google.com/file/d/154-NSI680LudiTtEw1t4w4B-H0rLUFDE/view"
     },
     {
       "title": "BCRF Wedge XT",
