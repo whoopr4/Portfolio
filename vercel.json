@@ -1,11 +1,34 @@
 {
   "redirects": [
-    { "source": "/Ai-uplink", "destination": "/Ai-uplink/", "permanent": true },
-    { "source": "/ai-uplink", "destination": "/Ai-uplink/", "permanent": true },
-    { "source": "/ai-uplink/", "destination": "/Ai-uplink/", "permanent": true },
-    { "source": "/AI-uplink", "destination": "/Ai-uplink/", "permanent": true },
-    { "source": "/AI-Uplink", "destination": "/Ai-uplink/", "permanent": true },
-    { "source": "/uplink", "destination": "/Ai-uplink/", "permanent": true },
-    { "source": "/uplink/", "destination": "/Ai-uplink/", "permanent": true }
+    {
+      "source": "/Ai-uplink",
+      "destination": "/Ai-uplink/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-uplink",
+      "destination": "/Ai-uplink/",
+      "permanent": true
+    },
+    {
+      "source": "/AI-uplink",
+      "destination": "/Ai-uplink/",
+      "permanent": true
+    },
+    {
+      "source": "/AI-Uplink",
+      "destination": "/Ai-uplink/",
+      "permanent": true
+    },
+    {
+      "source": "/uplink",
+      "destination": "/Ai-uplink/",
+      "permanent": true
+    },
+    {
+      "source": "/uplink/",
+      "destination": "/Ai-uplink/",
+      "permanent": true
+    }
   ]
 }
