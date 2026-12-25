@@ -130,38 +130,39 @@ fetch('content.json', { cache: 'no-cache' })
   })
   .catch(() => { $('workGrid').innerHTML = '<p class="muted">Work is loading – please refresh.</p>'; });
 
-// A faint, slow glyph field behind the AI Uplink panel (a nod to the AI Uplink look)
+// Glyph field behind the AI Uplink panel: the same drift-and-flicker as the AI Uplink page, minus the projectors
 (function aiGlyphs() {
   const cv = $('aiGlyphs'); if (!cv) return;
   const ctx = cv.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const G = '0123456789ABCDEF:;<>/+=*#%▲●■✕◆○□∆≡';
+  const G = '0123456789ABCDEF:;<>/\\|+=*#%&▲●■✕◆◇○□△▽※∆∑≡≠ΞΨΩ';
   const pick = () => G[(Math.random() * G.length) | 0];
-  const CELL = 22; let w = 0, h = 0, cols = 0, rows = 0, cells = [], on = false, last = 0;
+  let CELL = 20, w = 0, h = 0, cols = 0, rows = 0, cells = [], pulses = [], on = false, last = 0;
   function size() {
     const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.5);
     w = r.width; h = r.height; cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
-    cols = Math.ceil(w / CELL); rows = Math.ceil(h / CELL);
-    cells = Array.from({ length: cols * rows }, () => ({ ch: pick(), a: 0.09 + Math.random() * 0.14, b: Math.random() < 0.06 }));
-    draw();
+    CELL = w < 700 ? 20 : 18; cols = Math.ceil(w / CELL); rows = Math.ceil(h / CELL);
+    cells = Array.from({ length: cols * rows }, () => ({ ch: pick(), a: 0.05 + Math.random() * 0.12, t: Math.random() * 3 }));
+    pulses = []; draw(0.033);
   }
-  function draw() {
+  function draw(dt) {
+    if (!still && Math.random() < 0.3 && pulses.length < cols / 4) pulses.push({ c: (Math.random() * cols) | 0, y: -2, v: 2 + Math.random() * 4, len: 3 + Math.random() * 6, blue: Math.random() < 0.35 });
+    pulses.forEach((p) => { p.y += p.v * dt; }); pulses = pulses.filter((p) => p.y - p.len < rows);
     ctx.clearRect(0, 0, w, h);
-    ctx.font = `500 ${CELL * 0.62}px ui-monospace, monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    cells.forEach((c, i) => {
-      ctx.fillStyle = c.b ? `rgba(127,162,255,${c.a * 2.4})` : `rgba(245,243,238,${c.a})`;
-      ctx.fillText(c.ch, (i % cols) * CELL + CELL / 2, ((i / cols) | 0) * CELL + CELL / 2);
-    });
+    ctx.font = `500 ${CELL * 0.72}px ui-monospace, "JetBrains Mono", monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const cell = cells[r * cols + c];
+      cell.t -= dt; if (!still && cell.t < 0) { cell.ch = pick(); cell.t = 0.6 + Math.random() * 4; }
+      let a = cell.a, blue = false;
+      for (const p of pulses) if (p.c === c) { const k = p.y - r; if (k >= 0 && k < p.len) { const pa = 0.55 * (1 - k / p.len); if (pa > a) { a = pa; blue = p.blue; } } }
+      ctx.fillStyle = blue ? `rgba(127,162,255,${a})` : `rgba(245,243,238,${a})`;
+      ctx.fillText(cell.ch, c * CELL + CELL / 2, r * CELL + CELL / 2);
+    }
   }
   function tick(t) {
     if (!on) return; requestAnimationFrame(tick);
-    if (t - last < 140) return; last = t;
-    for (let k = 0; k < cells.length / 40; k++) {
-      const c = cells[(Math.random() * cells.length) | 0];
-      c.ch = pick(); c.b = Math.random() < 0.06; c.a = 0.09 + Math.random() * 0.14;
-    }
-    draw();
+    if (t - last < 33) return; const dt = Math.min(0.1, (t - last) / 1000); last = t; draw(dt);
   }
-  new IntersectionObserver(([e]) => { on = e.isIntersecting && !still; if (on) requestAnimationFrame(tick); }).observe(cv);
+  new IntersectionObserver(([e]) => { on = e.isIntersecting && !still; if (on) { last = performance.now(); requestAnimationFrame(tick); } }).observe(cv);
   addEventListener('resize', size); size();
 })();

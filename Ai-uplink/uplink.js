@@ -98,6 +98,10 @@ function onScroll() {
     let p = Math.max(0, Math.min(1, 1 - d));
     p = reduce ? 1 : p * p * (3 - 2 * p);
     s.style.setProperty('--p', p.toFixed(3));
+    // the text fades only as it enters at the bottom or leaves past the top, so it never vanishes mid-read
+    const info = s.querySelector('.info'), ir = info.getBoundingClientRect(), edge = vh * 0.18;
+    const q = Math.max(0, Math.min(1, (vh - ir.top) / edge, ir.bottom / edge));
+    info.style.setProperty('--q', reduce ? 1 : q.toFixed(3));
     const v = s.querySelector('.screen video');
     if (v && !v.hidden) { if (p > 0.2) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }
     if (!best || p > best.p) best = { p, rect: sr };
