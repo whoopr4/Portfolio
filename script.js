@@ -130,7 +130,7 @@ fetch('content.json', { cache: 'no-cache' })
   })
   .catch(() => { $('workGrid').innerHTML = '<p class="muted">Work is loading – please refresh.</p>'; });
 
-// A faint, slow glyph field behind the AI Lab panel (a nod to the AI Uplink look)
+// A faint, slow glyph field behind the AI Uplink panel (a nod to the AI Uplink look)
 (function aiGlyphs() {
   const cv = $('aiGlyphs'); if (!cv) return;
   const ctx = cv.getContext('2d');
