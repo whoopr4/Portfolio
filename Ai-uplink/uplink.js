@@ -91,10 +91,12 @@ let active = null; // { rect, p }
 function onScroll() {
   const vh = innerHeight; let best = null;
   for (const s of stages) {
-    // Based on the screen itself: fully clear anywhere in the middle band of the viewport
-    const sr = s.querySelector('.screen').getBoundingClientRect();
-    const off = Math.abs(sr.top + sr.height / 2 - vh * 0.45);
-    const d = Math.max(0, off - vh * 0.28) / (vh * 0.32);
+    // Based on where the screen sits in the layout. The screen's own scale/tilt animation is left out
+    // of the measurement, otherwise the animation would feed back into itself and jump.
+    const scr = s.querySelector('.screen'), st = s.getBoundingClientRect();
+    const mid = st.top + scr.offsetTop + scr.offsetHeight / 2;
+    const off = Math.abs(mid - vh * 0.45);
+    const d = Math.max(0, off - vh * 0.33) / (vh * 0.3);
     let p = Math.max(0, Math.min(1, 1 - d));
     p = reduce ? 1 : p * p * (3 - 2 * p);
     s.style.setProperty('--p', p.toFixed(3));
@@ -104,11 +106,13 @@ function onScroll() {
     info.style.setProperty('--q', reduce ? 1 : q.toFixed(3));
     const v = s.querySelector('.screen video');
     if (v && !v.hidden) { if (p > 0.2) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }
-    if (!best || p > best.p) best = { p, rect: sr };
+    if (!best || p > best.p) best = { p, rect: scr.getBoundingClientRect() };
   }
   active = best && best.p > 0.01 ? best : null;
 }
 addEventListener('scroll', onScroll, { passive: true });
+// Also re-check every frame, so momentum scrolling and late-loading fonts or media never leave a screen stuck
+(function follow() { onScroll(); requestAnimationFrame(follow); })();
 addEventListener('resize', () => { onScroll(); sizeCanvas(); });
 
 /* ---------- Glyph field ---------- */

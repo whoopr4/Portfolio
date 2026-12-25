@@ -41,7 +41,7 @@ main,.top{position:relative;z-index:2}
 
 /* Project "projection" sections */
 .proj{display:flex;align-items:center;padding:3vh clamp(16px,5vw,48px)}
-.stage{--p:0;width:100%;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.stage{--p:0;position:relative;width:100%;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .screen{position:relative;aspect-ratio:16/9;border-radius:3px;overflow:hidden;background:#0a1222;
   opacity:var(--p);
   transform:perspective(1200px) rotateX(calc((1 - var(--p)) * 18deg)) scale(calc(.82 + var(--p) * .18));
