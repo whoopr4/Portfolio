@@ -91,14 +91,16 @@ let active = null; // { rect, p }
 function onScroll() {
   const vh = innerHeight; let best = null;
   for (const s of stages) {
-    const r = s.getBoundingClientRect();
-    const d = Math.abs(r.top + r.height / 2 - vh / 2) / (vh * 0.8);
+    // Based on the screen itself: fully clear anywhere in the middle band of the viewport
+    const sr = s.querySelector('.screen').getBoundingClientRect();
+    const off = Math.abs(sr.top + sr.height / 2 - vh * 0.45);
+    const d = Math.max(0, off - vh * 0.28) / (vh * 0.32);
     let p = Math.max(0, Math.min(1, 1 - d));
     p = reduce ? 1 : p * p * (3 - 2 * p);
     s.style.setProperty('--p', p.toFixed(3));
     const v = s.querySelector('.screen video');
-    if (v && !v.hidden) { if (p > 0.35) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }
-    if (!best || p > best.p) best = { p, rect: s.querySelector('.screen').getBoundingClientRect() };
+    if (v && !v.hidden) { if (p > 0.2) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }
+    if (!best || p > best.p) best = { p, rect: sr };
   }
   active = best && best.p > 0.01 ? best : null;
 }
@@ -141,7 +143,9 @@ function frame(now) {
   const A = active, R = A && A.rect, pad = CELL * 1.5;
   // The source cluster below the screen that the projection comes from
   const narrow = W < 820;
-  const src = R && !narrow && { x: R.left + R.width / 2, y: Math.min(H - CELL, R.bottom + Math.min(140, H * 0.16)), w: Math.min(R.width * 0.22, 160), h: CELL * 2.5 };
+  // The projector: a small cluster of pure white glyphs below the screen
+  const src = R && { x: R.left + R.width / 2, y: Math.min(H - CELL, R.bottom + (narrow ? 46 : Math.min(130, H * 0.15))), w: narrow ? Math.min(R.width * 0.26, 96) : Math.min(R.width * 0.18, 132), h: CELL * (narrow ? 1.6 : 2.4) };
+  const lamp = [];
 
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
@@ -162,8 +166,8 @@ function frame(now) {
         }
         // the source cluster
         if (src && Math.abs(x - src.x) < src.w / 2 && Math.abs(y - src.y) < src.h / 2) {
-          a = Math.max(a, A.p * 0.95); blue = 1;
-          if (!reduce && Math.random() < 0.15) cell.ch = pick();
+          if (!reduce && Math.random() < 0.12) cell.ch = pick();
+          lamp.push([cell.ch, x, y]); continue;
         }
       }
       fx.fillStyle = blue ? `rgba(${143 - 60 * blue | 0},${180 - 40 * blue | 0},255,${a})` : `rgba(238,243,255,${a})`;
@@ -171,17 +175,36 @@ function frame(now) {
     }
   }
 
-  // Projection beams from the cluster to the screen
+  // Projector light: a white beam from the lamp glyphs, cooling to blue as it reaches the screen
   bx.clearRect(0, 0, W, H);
   if (src && A.p > 0.02) {
-    const g = bx.createLinearGradient(src.x, src.y, src.x, R.bottom);
-    g.addColorStop(0, `rgba(61,123,255,${0.28 * A.p})`); g.addColorStop(1, `rgba(61,123,255,${0.04 * A.p})`);
-    bx.fillStyle = g;
-    bx.beginPath(); bx.moveTo(src.x - src.w / 2, src.y); bx.lineTo(R.left, R.bottom); bx.lineTo(R.right, R.bottom); bx.lineTo(src.x + src.w / 2, src.y); bx.closePath(); bx.fill();
-    bx.strokeStyle = `rgba(143,180,255,${0.35 * A.p})`; bx.lineWidth = 1;
-    bx.beginPath();
-    for (const [cx, cy] of [[R.left, R.top], [R.right, R.top], [R.left, R.bottom], [R.right, R.bottom]]) { bx.moveTo(src.x, src.y); bx.lineTo(cx, cy); }
-    bx.stroke();
+    const P = A.p * (reduce ? 1 : 0.93 + 0.07 * Math.sin(now / 90) * Math.sin(now / 37));
+    const sy = src.y - src.h * 0.45, top = R.bottom - 2, lx = src.x - src.w * 0.32, rx = src.x + src.w * 0.32;
+    bx.save(); bx.globalCompositeOperation = 'lighter';
+    const cone = (x0, x1, spreadL, spreadR, a0, a1) => {
+      const g = bx.createLinearGradient(0, sy, 0, top);
+      g.addColorStop(0, `rgba(255,255,255,${a0 * P})`); g.addColorStop(0.55, `rgba(190,212,255,${a0 * 0.45 * P})`); g.addColorStop(1, `rgba(120,160,255,${a1 * P})`);
+      bx.fillStyle = g; bx.beginPath(); bx.moveTo(x0, sy); bx.lineTo(spreadL, top); bx.lineTo(spreadR, top); bx.lineTo(x1, sy); bx.closePath(); bx.fill();
+    };
+    cone(lx, rx, R.left, R.right, 0.30, 0.10);                                                     // full beam
+    cone(src.x - src.w * 0.12, src.x + src.w * 0.12, R.left + R.width * 0.2, R.right - R.width * 0.2, 0.32, 0.06); // bright core
+    // dust in the beam
+    if (!reduce) for (let k = 0; k < 14; k++) {
+      const u = ((now / 4000 + k * 0.137) % 1), s = (Math.sin(k * 91.7) + 1) / 2;
+      const y = sy + (top - sy) * u, half = (src.w * 0.32) * (1 - u) + (R.width / 2) * u;
+      bx.fillStyle = `rgba(255,255,255,${0.5 * P * Math.sin(u * Math.PI)})`;
+      bx.fillRect(src.x - half + 2 * half * s, y, 1.5, 1.5);
+    }
+    // lamp glow
+    const rg = bx.createRadialGradient(src.x, sy, 0, src.x, sy, src.w * 0.55);
+    rg.addColorStop(0, `rgba(255,255,255,${0.4 * P})`); rg.addColorStop(1, 'rgba(255,255,255,0)');
+    bx.fillStyle = rg; bx.fillRect(src.x - src.w, src.y - src.w, src.w * 2, src.w * 2);
+    bx.restore();
+    // the lamp's glyphs, pure white with a glow
+    bx.save(); bx.font = fx.font; bx.textAlign = 'center'; bx.textBaseline = 'middle';
+    bx.shadowColor = 'rgba(255,255,255,.95)'; bx.shadowBlur = 10; bx.fillStyle = `rgba(255,255,255,${Math.min(1, P * 1.1)})`;
+    for (const [ch, x, y] of lamp) bx.fillText(ch, x, y);
+    bx.restore();
   }
 
   // placeholder screens keep cycling their glyphs
