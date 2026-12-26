@@ -96,7 +96,7 @@ function onScroll() {
     const scr = s.querySelector('.screen'), st = s.getBoundingClientRect();
     const mid = st.top + scr.offsetTop + scr.offsetHeight / 2;
     const off = Math.abs(mid - vh * 0.45);
-    const d = Math.max(0, off - vh * 0.33) / (vh * 0.3);
+    const d = Math.max(0, off - vh * 0.3) / (vh * 0.45);
     let p = Math.max(0, Math.min(1, 1 - d));
     p = reduce ? 1 : p * p * (3 - 2 * p);
     s.style.setProperty('--p', p.toFixed(3));
