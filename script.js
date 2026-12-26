@@ -30,11 +30,31 @@ let filter = 'All';
 
 function renderWork() {
   const items = data.work.map((w, i) => [w, i]).filter(([w]) => filter === 'All' || w.tag === filter);
-  $('workGrid').innerHTML = items.length
-    ? items.map(([w, i]) => card(w, i, false)).join('')
-    : `<p class="muted">New work coming soon.</p>`;
+  const grid = $('workGrid');
+  if (!items.length) { grid.innerHTML = `<p class="muted">New work coming soon.</p>`; return; }
+  // Masonry that reads left to right like a book: each tile, in order, goes into the
+  // column that is currently shortest, so row one is tiles 1, 2, 3 and so on.
+  const n = workCols();
+  grid.dataset.cols = n;
+  grid.innerHTML = Array.from({ length: n }, () => '<div class="grid-col"></div>').join('');
+  const cols = [...grid.children];
+  const tmp = document.createElement('div');
+  for (const [w, i] of items) {
+    tmp.innerHTML = card(w, i, false);
+    const shortest = cols.reduce((a, b) => (b.offsetHeight < a.offsetHeight ? b : a));
+    shortest.appendChild(tmp.firstElementChild);
+  }
   watchVideos();
 }
+// Same column count the old layout used: up to 3 columns, each at least 320px wide
+function workCols() {
+  const w = $('workGrid').clientWidth || innerWidth;
+  return Math.max(1, Math.min(3, Math.floor((w + 28) / (320 + 28))));
+}
+addEventListener('resize', () => {
+  const g = $('workGrid');
+  if (g && g.dataset.cols && +g.dataset.cols !== workCols()) renderWork();
+});
 
 function renderFilters() {
   const tags = ['All', ...new Set(data.work.map((w) => w.tag).filter(Boolean))];
