@@ -28,8 +28,10 @@ function linkHTML(l) {
 function projectHTML(p) {
   const gal = p.media && p.media.gallery;
   const thumbs = gal ? `<div class="thumbs" role="group" aria-label="Views">
-      <button type="button" aria-pressed="true" data-view="video" aria-label="Demo video"><img src="${esc(p.media.poster)}" alt=""></button>
-      ${gal.map((g) => `<button type="button" aria-pressed="false" data-view="${esc(g.src)}" aria-label="${esc(g.label)}"><img src="${esc(g.src)}" alt=""></button>`).join('')}
+      <button type="button" aria-pressed="true" data-view="video" data-vsrc="${esc(p.media.src)}" data-poster="${esc(p.media.poster || '')}" aria-label="${esc(p.media.label || 'Demo video')}" title="${esc(p.media.label || 'Demo video')}"><img src="${esc(p.media.poster)}" alt=""></button>
+      ${gal.map((g) => g.video
+        ? `<button type="button" aria-pressed="false" data-view="video" data-vsrc="${esc(g.video)}" data-poster="${esc(g.poster || '')}" aria-label="${esc(g.label)}" title="${esc(g.label)}"><img src="${esc(g.poster)}" alt=""></button>`
+        : `<button type="button" aria-pressed="false" data-view="${esc(g.src)}" aria-label="${esc(g.label)}" title="${esc(g.label)}"><img src="${esc(g.src)}" alt=""></button>`).join('')}
     </div>` : '';
   return `<section class="proj" id="${esc(p.id)}" aria-label="${esc(p.title)}">
     <div class="stage">
@@ -66,7 +68,11 @@ function render(data) {
     t.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     const v = screen.querySelector('video');
     let img = screen.querySelector('img.view');
-    if (b.dataset.view === 'video') { img?.remove(); v.hidden = false; v.play().catch(() => {}); return; }
+    if (b.dataset.view === 'video') {
+      img?.remove(); v.hidden = false;
+      if (b.dataset.vsrc && v.getAttribute('src') !== b.dataset.vsrc) { v.poster = b.dataset.poster || ''; v.src = b.dataset.vsrc; }
+      v.play().catch(() => {}); return;
+    }
     v.pause(); v.hidden = true;
     if (!img) { img = document.createElement('img'); img.className = 'view'; screen.appendChild(img); }
     img.src = b.dataset.view; img.alt = b.getAttribute('aria-label');
