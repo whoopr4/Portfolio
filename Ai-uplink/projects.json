@@ -59,8 +59,8 @@
       "kind": "Photoshop tool",
       "title": "Claude Clipping Path",
       "status": "In use",
-      "line": "Traces a clipping path around a product on a white background, holes included, as a normal editable Photoshop path.",
-      "stat": "Path sits 2–3 px inside the edge, so no white halo",
+      "line": "Traces a clipping path around a product on a white background, holes included, as a normal editable Photoshop path. Photoshop's Select Subject gives a soft pixel selection that can grab shadows, miss see-through gaps and leave a light fringe, so it still needs cleanup and converting. This goes straight to a clean, tight path that's ready to use.",
+      "stat": "Leaves no white outline around the product",
       "built": [
         "JavaScript",
         "Photoshop UXP",
@@ -92,7 +92,7 @@
     {
       "id": "dust-cleanup",
       "kind": "Photoshop plugin",
-      "title": "Claude Dust Cleanup",
+      "title": "Dust Cleanup",
       "status": "In use",
       "line": "Finds dust specks and hairs on dark product photos, circles each one by type, and heals them with matched texture.",
       "stat": "Repairs land on a separate “Dust Fix” layer",
@@ -145,7 +145,7 @@
       },
       "links": [
         {
-          "label": "Watch syncing demo",
+          "label": "Watch syncing demo (sound on)",
           "video": "media/sync-assistant-demo.mp4"
         },
         {
