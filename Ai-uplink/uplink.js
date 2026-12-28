@@ -13,7 +13,7 @@ const statusClass = (s) => (/playable/i.test(s) ? 'playable' : /progress|concept
 function mediaHTML(p) {
   const m = p.media || {};
   const corners = '<i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>';
-  if (m.type === 'video') return `${corners}<video muted loop playsinline preload="none" poster="${esc(m.poster || '')}" src="${esc(m.src)}"></video>`;
+  if (m.type === 'video') return `${corners}<video muted loop playsinline preload="none" poster="${esc(m.poster || '')}" src="${esc(m.src)}"${m.full ? ` data-full="${esc(m.full)}"` : ''}></video><span class="expand mono" aria-hidden="true">⛶ FULL SCREEN</span>`;
   if (m.type === 'image') return `${corners}<img src="${esc(m.src)}" alt="${esc(p.title)}" loading="lazy">`;
   const g = Array.from({ length: 10 }, pick).join('');
   return `${corners}<div class="ph"><div class="glyphs" data-ph>${esc(g)}</div><div class="msg mono">${esc(m.label || 'Signal incoming')}</div></div>`;
@@ -35,7 +35,7 @@ function projectHTML(p) {
     </div>` : '';
   return `<section class="proj" id="${esc(p.id)}" aria-label="${esc(p.title)}">
     <div class="stage">
-      <div class="screen">${mediaHTML(p)}</div>
+      <div class="screen${p.media && p.media.type !== 'placeholder' ? ' clickable' : ''}" ${p.media && p.media.type !== 'placeholder' ? `role="button" tabindex="0" aria-label="Open ${esc(p.title)} full screen"` : ''}>${mediaHTML(p)}</div>
       <div class="info">
         <div class="meta-row"><span class="status mono ${statusClass(p.status)}">${esc(p.status.toUpperCase())}</span><span class="kind mono">${esc(p.kind.toUpperCase())}</span></div>
         <h3>${esc(p.title)}${p.version ? `<span class="ver mono">${esc(p.version)}</span>` : ''}</h3>
@@ -70,7 +70,7 @@ function render(data) {
     let img = screen.querySelector('img.view');
     if (b.dataset.view === 'video') {
       img?.remove(); v.hidden = false;
-      if (b.dataset.vsrc && v.getAttribute('src') !== b.dataset.vsrc) { v.poster = b.dataset.poster || ''; v.src = b.dataset.vsrc; }
+      if (b.dataset.vsrc && v.getAttribute('src') !== b.dataset.vsrc) { v.poster = b.dataset.poster || ''; v.src = b.dataset.vsrc; v.dataset.swapped = '1'; }
       v.play().catch(() => {}); return;
     }
     v.pause(); v.hidden = true;
@@ -83,10 +83,29 @@ function render(data) {
 
 /* ---------- Video player ---------- */
 const dlg = $('#player');
-document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-video]'); if (!b) return;
-  $('#playerMedia').innerHTML = `<video src="${esc(b.dataset.video)}" controls autoplay playsinline></video>`;
+function openPlayer(src, isImage, alt) {
+  $('#playerMedia').innerHTML = isImage
+    ? `<img src="${esc(src)}" alt="${esc(alt || '')}">`
+    : `<video src="${esc(src)}" controls autoplay playsinline></video>`;
   dlg.showModal();
+}
+function openScreen(screen) {
+  const img = screen.querySelector('img.view');
+  if (img) return openPlayer(img.getAttribute('src'), true, img.alt);
+  const v = screen.querySelector('video');
+  if (v) return openPlayer(v.dataset.full && !v.dataset.swapped ? v.dataset.full : v.getAttribute('src'));
+  const pic = screen.querySelector('img');
+  if (pic) openPlayer(pic.getAttribute('src'), true, pic.alt);
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-video]');
+  if (b) return openPlayer(b.dataset.video);
+  const sc = e.target.closest('.screen.clickable');
+  if (sc) openScreen(sc);
+});
+document.addEventListener('keydown', (e) => {
+  const sc = e.target.closest && e.target.closest('.screen.clickable');
+  if (sc && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openScreen(sc); }
 });
 $('#closePlayer').addEventListener('click', () => dlg.close());
 dlg.addEventListener('close', () => { $('#playerMedia').innerHTML = ''; });

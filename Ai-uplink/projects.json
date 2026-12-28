@@ -16,7 +16,8 @@
       "media": {
         "type": "video",
         "src": "../assets/loops/super-ship-shooters.mp4",
-        "poster": "../assets/loops/super-ship-shooters.jpg"
+        "poster": "../assets/loops/super-ship-shooters.jpg",
+        "full": "../assets/videos/super-ship-shooters-gameplay.mp4"
       },
       "links": [
         {
@@ -87,7 +88,12 @@
           }
         ]
       },
-      "links": []
+      "links": [
+        {
+          "label": "Watch demo",
+          "video": "media/clipping-path-demo.mp4"
+        }
+      ]
     },
     {
       "id": "dust-cleanup",
