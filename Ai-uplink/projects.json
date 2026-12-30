@@ -32,6 +32,46 @@
       ]
     },
     {
+      "id": "shape-up-or-ship-out",
+      "kind": "Game",
+      "title": "Shape Up or Ship Out",
+      "status": "Playable",
+      "line": "An extraction RTS: raid the swarm's worlds, bring home what you can carry, then hold the capital with it. Four raids, then a last stand on the homeworld.",
+      "stat": "Made for AI Browser Game Jam 6",
+      "built": [
+        "Three.js",
+        "JavaScript",
+        "Browser"
+      ],
+      "ai": "My brother's game, built by directing his own Claude agent. I helped playtest it. Best with a mouse, a keyboard and the sound on.",
+      "media": {
+        "type": "image",
+        "src": "media/shape-up-title.jpg",
+        "label": "Title screen",
+        "gallery": [
+          {
+            "src": "media/shape-up-briefing.jpg",
+            "label": "Mission briefing"
+          },
+          {
+            "src": "media/shape-up-drop.jpg",
+            "label": "Drop cinematic"
+          },
+          {
+            "src": "media/shape-up-base.jpg",
+            "label": "Homeworld Defense"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Play in browser",
+          "href": "games/shape-up-or-ship-out/",
+          "primary": true
+        }
+      ]
+    },
+    {
       "id": "tailwhip-tag",
       "kind": "Game",
       "title": "Tailwhip Tag",

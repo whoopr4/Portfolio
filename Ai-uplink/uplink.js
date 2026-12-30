@@ -37,7 +37,10 @@ function projectHTML(p) {
     </div>` : '';
   return `<section class="proj" id="${esc(p.id)}" aria-label="${esc(p.title)}">
     <div class="stage">
+      <div class="screen-col">
       <div class="screen${p.media && p.media.type !== 'placeholder' ? ' clickable' : ''}" ${p.media && p.media.type !== 'placeholder' ? `role="button" tabindex="0" aria-label="Open ${esc(p.title)} full screen"` : ''}>${mediaHTML(p)}</div>
+      ${thumbs}
+      </div>
       <div class="info">
         <div class="meta-row"><span class="status mono ${statusClass(p.status)}">${esc(p.status.toUpperCase())}</span><span class="kind mono">${esc(p.kind.toUpperCase())}</span></div>
         <h3>${esc(p.title)}${p.version ? `<span class="ver mono">${esc(p.version)}</span>` : ''}</h3>
@@ -45,7 +48,6 @@ function projectHTML(p) {
         ${p.stat ? `<p class="stat"><b class="mono">STAT</b>${esc(p.stat)}</p>` : ''}
         <ul class="built" aria-label="Built with">${(p.built || []).map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
         ${p.ai ? `<p class="ai"><b class="mono">HOW I USED AI</b>${esc(p.ai)}</p>` : ''}
-        ${thumbs}
         ${(p.links || []).length ? `<div class="btns">${p.links.map(linkHTML).join('')}</div>` : ''}
       </div>
     </div>
@@ -121,7 +123,7 @@ function onScroll() {
     // Based on where the screen sits in the layout. The screen's own scale/tilt animation is left out
     // of the measurement, otherwise the animation would feed back into itself and jump.
     const scr = s.querySelector('.screen'), st = s.getBoundingClientRect();
-    const mid = st.top + scr.offsetTop + scr.offsetHeight / 2;
+    const mid = st.top + scr.parentElement.offsetTop + scr.offsetTop + scr.offsetHeight / 2;
     const off = Math.abs(mid - vh * 0.45);
     const d = Math.max(0, off - vh * 0.3) / (vh * 0.45);
     let p = Math.max(0, Math.min(1, 1 - d));
@@ -133,7 +135,8 @@ function onScroll() {
     info.style.setProperty('--q', reduce ? 1 : q.toFixed(3));
     const v = s.querySelector('.screen video');
     if (v && !v.hidden) { if (p > 0.2) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }
-    if (!best || p > best.p) best = { p, rect: scr.getBoundingClientRect() };
+    const th = s.querySelector('.thumbs');
+    if (!best || p > best.p) best = { p, rect: scr.getBoundingClientRect(), extra: th ? th.offsetTop + th.offsetHeight - (scr.offsetTop + scr.offsetHeight) : 0 };
   }
   active = best && best.p > 0.01 ? best : null;
 }
@@ -179,7 +182,7 @@ function frame(now) {
   // The source cluster below the screen that the projection comes from
   const narrow = W < 820;
   // The projector: a small cluster of pure white glyphs below the screen
-  const src = R && { x: R.left + R.width / 2, y: Math.min(H - CELL, R.bottom + (narrow ? 46 : Math.min(130, H * 0.15))), w: narrow ? Math.min(R.width * 0.26, 96) : Math.min(R.width * 0.18, 132), h: CELL * (narrow ? 1.6 : 2.4) };
+  const src = R && { x: R.left + R.width / 2, y: Math.min(H - CELL, R.bottom + (A.extra || 0) + (narrow ? 46 : Math.min(130, H * 0.15))), w: narrow ? Math.min(R.width * 0.26, 96) : Math.min(R.width * 0.18, 132), h: CELL * (narrow ? 1.6 : 2.4) };
   const lamp = [];
 
   for (let r = 0; r < rows; r++) {
