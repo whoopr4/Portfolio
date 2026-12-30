@@ -28,7 +28,9 @@ function linkHTML(l) {
 function projectHTML(p) {
   const gal = p.media && p.media.gallery;
   const thumbs = gal ? `<div class="thumbs" role="group" aria-label="Views">
-      <button type="button" aria-pressed="true" data-view="video" data-vsrc="${esc(p.media.src)}" data-poster="${esc(p.media.poster || '')}" aria-label="${esc(p.media.label || 'Demo video')}" title="${esc(p.media.label || 'Demo video')}"><img src="${esc(p.media.poster)}" alt=""></button>
+      ${p.media.type === 'image'
+        ? `<button type="button" aria-pressed="true" data-view="${esc(p.media.src)}" aria-label="${esc(p.media.label || p.title)}" title="${esc(p.media.label || p.title)}"><img src="${esc(p.media.src)}" alt=""></button>`
+        : `<button type="button" aria-pressed="true" data-view="video" data-vsrc="${esc(p.media.src)}" data-poster="${esc(p.media.poster || '')}" aria-label="${esc(p.media.label || 'Demo video')}" title="${esc(p.media.label || 'Demo video')}"><img src="${esc(p.media.poster)}" alt=""></button>`}
       ${gal.map((g) => g.video
         ? `<button type="button" aria-pressed="false" data-view="video" data-vsrc="${esc(g.video)}" data-poster="${esc(g.poster || '')}" aria-label="${esc(g.label)}" title="${esc(g.label)}"><img src="${esc(g.poster)}" alt=""></button>`
         : `<button type="button" aria-pressed="false" data-view="${esc(g.src)}" aria-label="${esc(g.label)}" title="${esc(g.label)}"><img src="${esc(g.src)}" alt=""></button>`).join('')}
@@ -73,7 +75,7 @@ function render(data) {
       if (b.dataset.vsrc && v.getAttribute('src') !== b.dataset.vsrc) { v.poster = b.dataset.poster || ''; v.src = b.dataset.vsrc; v.dataset.swapped = '1'; }
       v.play().catch(() => {}); return;
     }
-    v.pause(); v.hidden = true;
+    if (v) { v.pause(); v.hidden = true; }
     if (!img) { img = document.createElement('img'); img.className = 'view'; screen.appendChild(img); }
     img.src = b.dataset.view; img.alt = b.getAttribute('aria-label');
   }));
