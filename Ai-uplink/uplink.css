@@ -133,3 +133,6 @@ dialog#player::backdrop{background:#000}
 .points{margin:14px 0 0;padding:0 0 0 18px;color:var(--dim);font-size:15px;line-height:1.5}
 .points li{margin:4px 0}
 .points li::marker{color:var(--blue-hi)}
+.screen .img-label{display:none}
+.screen:has(img.view) .yt-play,.screen:has(img.view) .yt-label{display:none}
+.screen:has(img.view) .img-label{display:block}

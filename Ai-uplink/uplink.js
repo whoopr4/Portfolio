@@ -14,7 +14,7 @@ function mediaHTML(p) {
   const m = p.media || {};
   const corners = '<i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>';
   if (m.type === 'video') return `${corners}<video muted loop playsinline preload="none" poster="${esc(m.poster || '')}" src="${esc(m.src)}"${m.full ? ` data-full="${esc(m.full)}"` : ''}></video><span class="expand mono" aria-hidden="true">⛶ FULL SCREEN</span>`;
-  if (m.type === 'youtube') return `${corners}<img src="https://i.ytimg.com/vi/${esc(m.id)}/maxresdefault.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${esc(m.id)}/hqdefault.jpg'}else{this.onerror=null;this.src='${esc(m.fallback || '')}'}" alt="${esc(p.title)} trailer" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span><span class="expand mono" aria-hidden="true">▶ WATCH TRAILER</span>`;
+  if (m.type === 'youtube') return `${corners}<img src="https://i.ytimg.com/vi/${esc(m.id)}/maxresdefault.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${esc(m.id)}/hqdefault.jpg'}else{this.onerror=null;this.src='${esc(m.fallback || '')}'}" alt="${esc(p.title)} trailer" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span><span class="expand mono yt-label" aria-hidden="true">▶ WATCH TRAILER</span><span class="expand mono img-label" aria-hidden="true">⛶ FULL SCREEN</span>`;
   if (m.type === 'image') return `${corners}<img src="${esc(m.src)}" alt="${esc(p.title)}" loading="lazy">`;
   const g = Array.from({ length: 10 }, pick).join('');
   return `${corners}<div class="ph"><div class="glyphs" data-ph>${esc(g)}</div><div class="msg mono">${esc(m.label || 'Signal incoming')}</div></div>`;
