@@ -31,7 +31,7 @@ function projectHTML(p) {
   const gal = p.media && p.media.gallery;
   const thumbs = gal ? `<div class="thumbs" role="group" aria-label="Views">
       ${p.media.type === 'youtube'
-        ? `<button type="button" aria-pressed="true" data-view="main" aria-label="${esc(p.media.label || 'Trailer')}" title="${esc(p.media.label || 'Trailer')}"><img src="https://i.ytimg.com/vi/${esc(p.media.id)}/mqdefault.jpg" alt=""></button>`
+        ? `<button type="button" aria-pressed="true" data-view="main" aria-label="${esc(p.media.label || 'Trailer')}" title="${esc(p.media.label || 'Trailer')}"><img src="https://i.ytimg.com/vi/${esc(p.media.id)}/mqdefault.jpg" onerror="this.onerror=null;this.src='${esc(p.media.fallback || '')}'" alt=""></button>`
         : p.media.type === 'image'
         ? `<button type="button" aria-pressed="true" data-view="${esc(p.media.src)}" aria-label="${esc(p.media.label || p.title)}" title="${esc(p.media.label || p.title)}"><img src="${esc(p.media.src)}" alt=""></button>`
         : `<button type="button" aria-pressed="true" data-view="video" data-vsrc="${esc(p.media.src)}" data-poster="${esc(p.media.poster || '')}" aria-label="${esc(p.media.label || 'Demo video')}" title="${esc(p.media.label || 'Demo video')}"><img src="${esc(p.media.poster)}" alt=""></button>`}
@@ -50,6 +50,8 @@ function projectHTML(p) {
         <h3>${esc(p.title)}${p.version ? `<span class="ver mono">${esc(p.version)}</span>` : ''}</h3>
         <p class="line">${esc(p.line)}</p>
         ${p.stat ? `<p class="stat"><b class="mono">STAT</b>${esc(p.stat)}</p>` : ''}
+        ${p.role ? `<p class="stat"><b class="mono">ROLE</b>${esc(p.role)}</p>` : ''}
+        ${(p.points || []).length ? `<ul class="points">${p.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
         <ul class="built" aria-label="Built with">${(p.built || []).map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
         ${p.ai ? `<p class="ai"><b class="mono">HOW I USED AI</b>${esc(p.ai)}</p>` : ''}
         ${(p.links || []).length ? `<div class="btns">${p.links.map(linkHTML).join('')}</div>` : ''}

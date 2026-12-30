@@ -36,14 +36,14 @@
       "kind": "Game",
       "title": "Shape Up or Ship Out",
       "status": "Playable",
-      "line": "An extraction RTS: raid the swarm's worlds, bring home what you can carry, then hold the capital with it. Four raids, then a last stand on the homeworld.",
-      "stat": "Made for AI Browser Game Jam 6",
+      "line": "A browser strategy game, an extraction RTS: raid the swarm's worlds, bring home what you can carry, then hold the capital with it.",
+      "stat": "AI Browser Game Jam 6 (December 2026)",
       "built": [
         "Three.js",
         "JavaScript",
         "Browser"
       ],
-      "ai": "My brother's game, built by directing his own Claude agent. I helped playtest it and did some of the voice acting in his trailer. Best with a mouse, a keyboard and the sound on.",
+      "ai": "My brother's game, built by directing his own Claude agent.",
       "media": {
         "type": "youtube",
         "id": "3yOBjGmjKY4",
@@ -78,6 +78,13 @@
           "label": "Watch trailer",
           "youtube": "3yOBjGmjKY4"
         }
+      ],
+      "role": "Voice actor, playtester and UX contributor",
+      "points": [
+        "Voiced the Commander, the game's lead character (99 lines)",
+        "Playtested the game and helped make ship loading, in-game messages and map scrolling clearer for new players",
+        "Contributed ideas for lighting, surface textures and the ship boarding animation",
+        "Used Claude to design and prototype changes"
       ]
     },
     {
