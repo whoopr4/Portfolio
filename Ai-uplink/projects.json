@@ -70,8 +70,8 @@
       },
       "links": [
         {
-          "label": "Play in browser",
-          "href": "games/shape-up-or-ship-out/",
+          "label": "Play on itch.io",
+          "href": "https://mjrfx.itch.io/shape-up-or-ship-out",
           "primary": true
         },
         {
