@@ -14,6 +14,7 @@ function mediaHTML(p) {
   const m = p.media || {};
   const corners = '<i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>';
   if (m.type === 'video') return `${corners}<video muted loop playsinline preload="none" poster="${esc(m.poster || '')}" src="${esc(m.src)}"${m.full ? ` data-full="${esc(m.full)}"` : ''}></video><span class="expand mono" aria-hidden="true">⛶ FULL SCREEN</span>`;
+  if (m.type === 'youtube') return `${corners}<img src="https://i.ytimg.com/vi/${esc(m.id)}/maxresdefault.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${esc(m.id)}/hqdefault.jpg'}else{this.onerror=null;this.src='${esc(m.fallback || '')}'}" alt="${esc(p.title)} trailer" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span><span class="expand mono" aria-hidden="true">▶ WATCH TRAILER</span>`;
   if (m.type === 'image') return `${corners}<img src="${esc(m.src)}" alt="${esc(p.title)}" loading="lazy">`;
   const g = Array.from({ length: 10 }, pick).join('');
   return `${corners}<div class="ph"><div class="glyphs" data-ph>${esc(g)}</div><div class="msg mono">${esc(m.label || 'Signal incoming')}</div></div>`;
@@ -21,6 +22,7 @@ function mediaHTML(p) {
 
 function linkHTML(l) {
   if (l.disabled) return `<span class="btn" aria-disabled="true">${esc(l.label)}</span>`;
+  if (l.youtube) return `<button type="button" class="btn" data-yt="${esc(l.youtube)}">▶ ${esc(l.label)}</button>`;
   if (l.video) return `<button type="button" class="btn" data-video="${esc(l.video)}">▶ ${esc(l.label)}</button>`;
   return `<a class="btn${l.primary ? ' primary' : ''}" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`;
 }
@@ -28,7 +30,9 @@ function linkHTML(l) {
 function projectHTML(p) {
   const gal = p.media && p.media.gallery;
   const thumbs = gal ? `<div class="thumbs" role="group" aria-label="Views">
-      ${p.media.type === 'image'
+      ${p.media.type === 'youtube'
+        ? `<button type="button" aria-pressed="true" data-view="main" aria-label="${esc(p.media.label || 'Trailer')}" title="${esc(p.media.label || 'Trailer')}"><img src="https://i.ytimg.com/vi/${esc(p.media.id)}/mqdefault.jpg" alt=""></button>`
+        : p.media.type === 'image'
         ? `<button type="button" aria-pressed="true" data-view="${esc(p.media.src)}" aria-label="${esc(p.media.label || p.title)}" title="${esc(p.media.label || p.title)}"><img src="${esc(p.media.src)}" alt=""></button>`
         : `<button type="button" aria-pressed="true" data-view="video" data-vsrc="${esc(p.media.src)}" data-poster="${esc(p.media.poster || '')}" aria-label="${esc(p.media.label || 'Demo video')}" title="${esc(p.media.label || 'Demo video')}"><img src="${esc(p.media.poster)}" alt=""></button>`}
       ${gal.map((g) => g.video
@@ -38,7 +42,7 @@ function projectHTML(p) {
   return `<section class="proj" id="${esc(p.id)}" aria-label="${esc(p.title)}">
     <div class="stage">
       <div class="screen-col">
-      <div class="screen${p.media && p.media.type !== 'placeholder' ? ' clickable' : ''}" ${p.media && p.media.type !== 'placeholder' ? `role="button" tabindex="0" aria-label="Open ${esc(p.title)} full screen"` : ''}>${mediaHTML(p)}</div>
+      <div class="screen${p.media && p.media.type !== 'placeholder' ? ' clickable' : ''}"${p.media && p.media.type === 'youtube' ? ` data-yt="${esc(p.media.id)}"` : ''} ${p.media && p.media.type !== 'placeholder' ? `role="button" tabindex="0" aria-label="Open ${esc(p.title)} full screen"` : ''}>${mediaHTML(p)}</div>
       ${thumbs}
       </div>
       <div class="info">
@@ -72,6 +76,7 @@ function render(data) {
     t.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     const v = screen.querySelector('video');
     let img = screen.querySelector('img.view');
+    if (b.dataset.view === 'main') { img?.remove(); return; }
     if (b.dataset.view === 'video') {
       img?.remove(); v.hidden = false;
       if (b.dataset.vsrc && v.getAttribute('src') !== b.dataset.vsrc) { v.poster = b.dataset.poster || ''; v.src = b.dataset.vsrc; v.dataset.swapped = '1'; }
@@ -87,6 +92,10 @@ function render(data) {
 
 /* ---------- Video player ---------- */
 const dlg = $('#player');
+function openYouTube(id) {
+  $('#playerMedia').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1" title="Trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  dlg.showModal();
+}
 function openPlayer(src, isImage, alt) {
   $('#playerMedia').innerHTML = isImage
     ? `<img src="${esc(src)}" alt="${esc(alt || '')}">`
@@ -96,12 +105,15 @@ function openPlayer(src, isImage, alt) {
 function openScreen(screen) {
   const img = screen.querySelector('img.view');
   if (img) return openPlayer(img.getAttribute('src'), true, img.alt);
+  if (screen.dataset.yt) return openYouTube(screen.dataset.yt);
   const v = screen.querySelector('video');
   if (v) return openPlayer(v.dataset.full && !v.dataset.swapped ? v.dataset.full : v.getAttribute('src'));
   const pic = screen.querySelector('img');
   if (pic) openPlayer(pic.getAttribute('src'), true, pic.alt);
 }
 document.addEventListener('click', (e) => {
+  const y = e.target.closest('button[data-yt]');
+  if (y) return openYouTube(y.dataset.yt);
   const b = e.target.closest('[data-video]');
   if (b) return openPlayer(b.dataset.video);
   const sc = e.target.closest('.screen.clickable');

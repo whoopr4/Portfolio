@@ -43,12 +43,16 @@
         "JavaScript",
         "Browser"
       ],
-      "ai": "My brother's game, built by directing his own Claude agent. I helped playtest it. Best with a mouse, a keyboard and the sound on.",
+      "ai": "My brother's game, built by directing his own Claude agent. I helped playtest it and did some of the voice acting in his trailer. Best with a mouse, a keyboard and the sound on.",
       "media": {
-        "type": "image",
-        "src": "media/shape-up-title.jpg",
-        "label": "Title screen",
+        "type": "youtube",
+        "id": "3yOBjGmjKY4",
+        "label": "Trailer",
         "gallery": [
+          {
+            "src": "media/shape-up-title.jpg",
+            "label": "Title screen"
+          },
           {
             "src": "media/shape-up-briefing.jpg",
             "label": "Mission briefing"
@@ -61,13 +65,18 @@
             "src": "media/shape-up-base.jpg",
             "label": "Homeworld Defense"
           }
-        ]
+        ],
+        "fallback": "media/shape-up-title.jpg"
       },
       "links": [
         {
           "label": "Play in browser",
           "href": "games/shape-up-or-ship-out/",
           "primary": true
+        },
+        {
+          "label": "Watch trailer",
+          "youtube": "3yOBjGmjKY4"
         }
       ]
     },
